@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Popup container */
+  #popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 500px;
+    height: 350px;
+    transform: translate(-50%, -50%);
+    background: #ffffff;
+    border: 3px solid #333;
+    border-radius: 10px;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* Left menu */
+  #leftMenu {
+    width: 120px;
+    background: #e6e6e6;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  #leftMenu button {
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  /* Main content area */
+  #contentArea {
+    flex: 1;
+    padding: 20px;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .cursorButton {
+    display: block;
+    width: 200px;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div id="popup">
+  <div id="leftMenu">
+    <button id="btnCursors">Cursors</button>
+    <button id="btnTrails">Trails</button>
+  </div>
+
+  <div id="contentArea">
+    <!-- Cursor selection screen -->
+    <div id="cursorScreen">
+      <button class="cursorButton" data-cursor="hawk.png">Hawk Cursor</button>
+      <button class="cursorButton" data-cursor="eagle.png">Eagle Cursor</button>
+      <button class="cursorButton" data-cursor="newfypoo.png">Newfypoo Cursor</button>
+      <button class="cursorButton" data-cursor="goblinshark.png">Goblin Shark Cursor</button>
+    </div>
+
+    <!-- Trails screen -->
+    <div id="trailScreen" class="hidden">
+      <h2>Trails</h2>
+      <p>Add your trail effects here.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const cursorScreen = document.getElementById("cursorScreen");
+  const trailScreen = document.getElementById("trailScreen");
+
+  document.getElementById("btnCursors").onclick = () => {
+    cursorScreen.classList.remove("hidden");
+    trailScreen.classList.add("hidden");
+  };
+
+  document.getElementById("btnTrails").onclick = () => {
+    cursorScreen.classList.add("hidden");
+    trailScreen.classList.remove("hidden");
+  };
+
+  // Cursor change logic
+  document.querySelectorAll(".cursorButton").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cursorFile = btn.getAttribute("data-cursor");
+      document.body.style.cursor = `url(${cursorFile}), auto`;
+    });
+  });
+</script>
+
+</body>
+</html>
+
